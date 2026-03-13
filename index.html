@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MX Park | Motocross Track</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:black;
+color:white;
+
+}
+
+/* NAVIGATION */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+background:rgba(0,0,0,0.85);
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 50px;
+z-index:1000;
+}
+
+nav h2{
+color:red;
+letter-spacing:2px;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+}
+
+nav ul li{
+margin-left:25px;
+}
+
+nav ul li a{
+color:white;
+
+text-decoration:none;
+font-weight:bold;
+transition:0.3s;
+}
+
+nav ul li a:hover{
+color:red;
+}
+
+/* HERO SECTION */
+
+.hero{
+height:100vh;
+background:url("Screenshot_20260313_141715_Google.jpg") center/cover no-repeat;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+position:relative;
+}
+
+.hero::after{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.65);
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+}
+
+.hero h1{
+font-size:80px;
+letter-spacing:6px;
+color:white;
+font-weight:bold;
+}
+
+.hero p{
+margin-top:20px;
+font-size:20px;
+color:#ccc;
+}
+
+/* GLITTER */
+
+.sparkle{
+position:fixed;
+width:5px;
+height:5px;
+background:red;
+animation:float 6s linear infinite;
+opacity:0.7;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+
+opacity:0;
+}
+50%{
+opacity:1;
+}
+100%{
+transform:translateY(-10vh);
+opacity:0;
+}
+}
+
+/* SECTION */
+
+section{
+padding:100px 10%;
+}
+
+.section-title{
+font-size:40px;
+margin-bottom:30px;
+color:red;
+}
+
+/* ABOUT */
+
+.about{
+max-width:900px;
+line-height:1.7;
+font-size:18px;
+}
+
+/* GALLERY */
+
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.gallery img{
+width:100%;
+border-radius:8px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+/* LIGHTBOX */
+
+.lightbox{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.9);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:2000;
+}
+
+
+.lightbox img{
+max-width:90%;
+max-height:90%;
+}
+
+/* CONTACT */
+
+.contact-box{
+background:#111;
+padding:40px;
+border-radius:10px;
+max-width:600px;
+}
+
+.contact-box p{
+margin:10px 0;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:30px;
+background:#111;
+margin-top:50px;
+font-size:14px;
+color:#aaa;
+}
+
+</style>
+</head>
+
+
+
+<body>
+
+<nav>
+<h2>MX PARK</h2>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#gallery">Track Photos</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+
+<!-- HERO PAGE -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<h1>MX PARK</h1>
+
+<p>
+"Grip it and rip it. Ride MX Park."
+</p>
+
+</div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section>
+
+<h2 class="section-title">About The Track</h2>
+
+<div class="about">
+
+<p>
+MX Park was built by riders, for riders who love the feeling of deep sand and endless traction. Designed to challenge experienced riders while still allowing progression, the track offers a unique riding experience that keeps bringing riders back.
+</p>
+
+<br>
+
+<p>
+The terrain at MX Park is extremely soft and sandy — almost like riding in sea sand. This allows riders to push harder through corners with incredible traction, making it perfect for scoop tyres and aggressive throttle control.
+</p>
+
+<br>
+
+<p>
+The layout is designed for mid to advanced level riders with flowing berms, technical sections, and rhythm areas that reward skill and commitment. Every lap is designed to test endurance, bike control, and speed.
+
+</p>
+
+<br>
+
+<p>
+Whether you are training for competition or just looking for the ultimate sand riding experience, MX Park delivers one of the most unique motocross tracks around.
+</p>
+
+<br>
+
+<p><strong>Track Type:</strong> Deep Soft Sand</p>
+<p><strong>Skill Level:</strong> Mid – Hard</p>
+<p><strong>Best Tyre:</strong> Scoop Tyre Recommended</p>
+
+<br>
+
+<p style="color:#ccc;font-style:italic;">
+"The deeper the sand, the better the rider."
+</p>
+
+</div>
+
+</section>
+
+
+
+<!-- GALLERY -->
+
+<section id="gallery">
+
+<h2 class="section-title">Track Photos</h2>
+
+<div class="gallery">
+
+<img src="Screenshot_20260313_141223_Google.jpg" onclick="openImg(this.src)">
+<img src="Screenshot_20260313_141320_Google.jpg" onclick="openImg(this.src)">
+<img src="Screenshot_20260313_141333_Google.jpg" onclick="openImg(this.src)">
+<img src="Screenshot_20260313_141340_Google.jpg" onclick="openImg(this.src)">
+<img src="Screenshot_20260313_141355_Google.jpg" onclick="openImg(this.src)">
+<img src="Screenshot_20260313_141404_Google.jpg" onclick="openImg(this.src)">
+
+</div>
+
+</section>
+
+
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<h2 class="section-title">Track Information</h2>
+
+<div class="contact-box">
+
+<p><strong>Status:</strong> OPEN</p>
+
+
+<p><strong>Opening Hours:</strong><br>
+Monday – Sunday<br>
+7:00 AM – 7:00 PM</p>
+
+<p><strong>Note:</strong> Track closes only when it is being prepared or revamped.</p>
+
+<br>
+
+<p><strong>Ride Fee:</strong> R150 per rider</p>
+
+<p><strong>Bike Types:</strong> Motocross Bikes Only</p>
+
+<p><strong>Track Location:</strong> South Africa, KZN</p>
+
+<p><strong>Contact:</strong><br>
+Email: info@mxpark.co.za<br>
+Phone: +27 XX XXX XXXX
+</p>
+
+<br>
+
+<p style="font-style:italic;color:#ccc;">
+"Where sand meets throttle."
+</p>
+
+</div>
+
+</section>
+
+
+<footer>
+
+MX Park Motocross Track Demo Website  
+Built for Track Owners
+
+</footer>
+
+
+
+<!-- LIGHTBOX -->
+
+<div class="lightbox" id="lightbox" onclick="closeImg()">
+<img id="lightbox-img">
+</div>
+
+
+
+<script>
+
+function openImg(src){
+document.getElementById("lightbox").style.display="flex";
+document.getElementById("lightbox-img").src=src;
+}
+
+function closeImg(){
+document.getElementById("lightbox").style.display="none";
+}
+
+/* GLITTER */
+
+function createSparkle(){
+
+
+const sparkle=document.createElement("div");
+sparkle.classList.add("sparkle");
+
+sparkle.style.left=Math.random()*100+"vw";
+
+const colors=["red","gray","#444"];
+sparkle.style.background=colors[Math.floor(Math.random()*colors.length)];
+
+sparkle.style.animationDuration=(Math.random()*3+3)+"s";
+
+document.body.appendChild(sparkle);
+
+setTimeout(()=>sparkle.remove(),6000);
+
+}
+
+setInterval(createSparkle,150);
+
+</script>
+
+</body>
+</html>
